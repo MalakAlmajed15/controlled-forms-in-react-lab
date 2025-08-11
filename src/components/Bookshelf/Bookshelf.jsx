@@ -1,6 +1,5 @@
 // importing useState
 import {useState} from 'react'
-// import '/src/App.css'
 
 const Bookshelf = () => {
     // creating a books state variable to hold all books
@@ -10,16 +9,12 @@ const Bookshelf = () => {
     const [newBook, setNewBook] = useState({title:'', author: ''})
 
     const handleInputChange = (event) => {
-        // first copy the form data using a variable called currentFormData
-        // secondly, getting the inputName and the inputValue using (event.target.name, event.target.value)
-        // thirdly, assing the inputName that is related to a specific form to the inputValue
-        // lastly, setting the formData to the current form data
         
         const currentFormData = {...newBook} // creating a copy of the newBook object
         const inputName = event.target.name 
         const inputValue = event.target.value
         currentFormData[inputName] = inputValue // updating only the field the user currently editing
-        setNewBook(currentFormData) // setting the new state to the updated object
+        setNewBook(currentFormData)
         console.log(currentFormData)
 
         // or 
@@ -28,6 +23,7 @@ const Bookshelf = () => {
 
     const handleSubmit = (event) => {
         event.preventDefault() // to stop the default form submission action
+        if (!newBook.title.trim() || !newBook.author.trim()) return // to prevent empty input
         setBooks([...books, newBook]) 
         setNewBook({title: '', author: ''}) 
         console.log('form submitted')
@@ -35,23 +31,23 @@ const Bookshelf = () => {
 
     return (
         <>
-            <div className="bookshelfDiv">
-            <div className="formDiv">
+            <div className='bookshelfDiv'>
+            <div className='formDiv'>
                 <h3>Add a Book</h3>
-                <form onSubmit={handleSubmit}>
-                    <label>Title:</label>
-                    <input value={newBook.title} name='title' onChange={handleInputChange}></input>
-                    <label>Author:</label>
-                    <input value={newBook.author} name='author' onChange={handleInputChange}></input>
+                <form className='bookForm' onSubmit={handleSubmit}>
+                    <label htmlFor='title'>Title:</label>
+                    <input className='bookInput' id='title' value={newBook.title} name='title' onChange={handleInputChange} type='text' required></input>
+                    <label htmlFor='author'>Author:</label>
+                    <input className='authorInput' id='author' value={newBook.author} name='author' onChange={handleInputChange} type='text' required></input>
                     <br/>
-                    <button type='submit'>Add Book</button>
+                    <button className='submitBtn' type='submit'>Add Book</button>
                 </form>
             </div>
-            <div className="bookCardsDiv">
-                {books.map(book => (
-                    <div key={book.title}>
-                        <h3>{book.title}</h3>
-                        <h3>{book.author}</h3>
+            <div className='bookCardsDiv'>
+                {books.map((book, index) => (
+                    <div className='bookCard' key={index}>
+                        <h3 className='bookTitle'>{book.title}</h3>
+                        <p className='bookAuthor'>{book.author}</p>
                     </div>
                 ))}
             </div>
